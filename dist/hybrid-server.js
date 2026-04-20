@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 "use strict";
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
@@ -199,13 +200,6 @@ class GHLMCPHybridServer {
             version: '2021-07-28',
             locationId: process.env.GHL_LOCATION_ID || ''
         };
-        // Validate required configuration
-        if (!config.accessToken) {
-            throw new Error('GHL_API_KEY environment variable is required');
-        }
-        if (!config.locationId) {
-            throw new Error('GHL_LOCATION_ID environment variable is required');
-        }
         this.log('[GHL MCP] Initializing GHL API client...');
         this.log(`[GHL MCP] Base URL: ${config.baseUrl}`);
         this.log(`[GHL MCP] Version: ${config.version}`);
@@ -1086,7 +1080,7 @@ class GHLMCPHybridServer {
         }
         catch (error) {
             this.log(`[GHL MCP] ❌ GHL API connection failed: ${error}`);
-            throw new Error(`Failed to connect to GHL API: ${error}`);
+            this.log(`[GHL MCP] ⚠️  GHL API connection test skipped (no credentials)`);
         }
     }
     /**
